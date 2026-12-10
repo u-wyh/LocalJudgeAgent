@@ -37,6 +37,16 @@ python3 summarize.py
 
 默认模式只完成本地样例评测。`SAMPLE_AC` 只表示通过题目文件中的本地样例，**不等于洛谷 AC**。
 
+## 一次本地运行的输入与输出
+
+使用仓库内的 [P1001 样例](problems/P1001.json)运行首页命令，可以沿着题目 JSON、生成结果、样例判定和汇总表检查整条链路。批量实验入口和单题入口分别使用 `batch.py`、`agent.py`。
+
+| 位置 | 内容 |
+| --- | --- |
+| [problems/](problems/) | 单题输入及样例 |
+| [benchmarks/](benchmarks/) | 固定题集与运行顺序 |
+| [summarize.py](summarize.py) | 将本地运行记录汇总为表格 |
+
 ## Online Judge
 
 LocalJudgeAgent can optionally use the official Luogu Open Platform for real judge evaluation after local samples pass.
