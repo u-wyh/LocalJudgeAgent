@@ -13,8 +13,11 @@ def load_records():
     for path in sorted((ROOT / "runs").glob("*/record.json")):
         try:
             record = json.loads(path.read_text(encoding="utf-8"))
-        except (OSError, json.JSONDecodeError) as exc:
+        except (OSError, UnicodeError, json.JSONDecodeError) as exc:
             print(f"Warning: skipped {path}: {exc}")
+            continue
+        if not isinstance(record, dict):
+            print(f"Warning: skipped {path}: expected a JSON object")
             continue
         records.append(record)
     return records
