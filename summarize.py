@@ -13,8 +13,11 @@ def load_records():
     for path in sorted((ROOT / "runs").glob("*/record.json")):
         try:
             record = json.loads(path.read_text(encoding="utf-8"))
-        except (OSError, json.JSONDecodeError) as exc:
+        except (OSError, UnicodeError, json.JSONDecodeError) as exc:
             print(f"Warning: skipped {path}: {exc}")
+            continue
+        if not isinstance(record, dict):
+            print(f"Warning: skipped {path}: expected a JSON object")
             continue
         records.append(record)
     return records
@@ -59,7 +62,7 @@ def main():
             str(record.get("oj_repair_attempts", 0)),
             f"{float(record.get('total_time_sec', 0)):.1f}s",
         ))
-    widths = [max(len(headers[i]), *(len(row[i]) for row in rows)) for i in range(len(headers))]
+    widths = [max(len(headers[i]), max((len(row[i]) for row in rows), default=0)) for i in range(len(headers))]
     print("  ".join(headers[i].ljust(widths[i]) for i in range(len(headers))))
     for row in rows:
         print("  ".join(row[i].ljust(widths[i]) for i in range(len(row))))
